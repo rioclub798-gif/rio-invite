@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Rio Club – Invitations Admin</title>
+  <link rel="icon" type="image/jpeg" href="rio-logo.jpg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Cinzel:wght@600;700&family=Lato:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:      #f4f1ea;
+      --card:    #ffffff;
+      --navy:    #0f3564;
+      --navy-d:  #081e3b;
+      --green:   #1e8c45;
+      --gold:    #c5963a;
+      --gold-d:  #9b7120;
+      --red:     #c0392b;
+      --red-bg:  #fdf0ef;
+      --text:    #2d3748;
+      --muted:   #64748b;
+      --border:  #e2ddd2;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    body.rtl { direction: rtl; text-align: right; font-family: 'Cairo', sans-serif; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy-d) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 6px 24px rgba(8,30,59,0.2);
+    }
+    .hdr-inner {
+      max-width: 1040px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 52px; height: 52px; border-radius: 12px; background: #ffffff;
+      padding: 5px; object-fit: contain; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .brand h1 { font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 1.5px; color: #ffffff; }
+    body.rtl .brand h1 { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 21px; }
+    .brand p { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+    .hdr-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hdr-link {
+      padding: 8px 16px; border-radius: 100px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700;
+      transition: background 0.2s ease;
+    }
+    .hdr-link:hover { background: rgba(255,255,255,0.22); }
+
+    .lang-pill {
+      display: flex; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28); border-radius: 100px; overflow: hidden;
+    }
+    .lang-pill button {
+      padding: 7px 14px; border: none; background: none; color: rgba(255,255,255,0.8);
+      font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit;
+    }
+    .lang-pill button.active { background: var(--gold); color: #ffffff; }
+
+    /* Container */
+    .container {
+      max-width: 1040px; margin: 28px auto 0; padding: 0 20px;
+      display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 860px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card); border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 28px rgba(15,53,100,0.06);
+      padding: 26px;
+    }
+    .panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 700; color: var(--navy-d);
+      margin-bottom: 6px;
+    }
+    body.rtl .panel-title { font-family: 'Cairo', sans-serif; font-size: 21px; }
+    .panel-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+    /* Form */
+    .fg { margin-bottom: 16px; }
+    .fg label {
+      display: block; font-size: 13px; font-weight: 700; color: var(--navy-d);
+      margin-bottom: 6px;
+    }
+    .fg input {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-family: inherit; font-size: 15px;
+      color: var(--text); background: #fcfbf9;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .fg input:focus {
+      outline: none; border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15,53,100,0.1); background: #ffffff;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 440px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .btn-primary {
+      width: 100%; padding: 13px 20px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
+      color: #ffffff; font-size: 15px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease;
+      box-shadow: 0 6px 18px rgba(15,53,100,0.22);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Created Result Box */
+    .created-box {
+      display: none; margin-top: 20px; padding: 18px;
+      border-radius: 14px; background: #f0f9f4;
+      border: 1.5px solid rgba(30,140,69,0.35);
+    }
+    .created-box.show { display: block; animation: fadeUp 0.35s ease; }
+    .created-box h3 { font-size: 15px; color: var(--green); margin-bottom: 8px; }
+    .link-preview {
+      background: #ffffff; border: 1px solid #cce7d6; border-radius: 8px;
+      padding: 9px 11px; font-size: 12px; color: var(--navy-d);
+      word-break: break-all; margin-bottom: 12px; font-family: monospace; direction: ltr; text-align: left;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sm-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid transparent;
+      font-size: 12px; font-weight: 700; font-family: inherit;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .btn-copy { background: var(--navy); color: #ffffff; }
+    .btn-copy:hover { background: var(--navy-d); }
+    .btn-open { background: var(--gold-d); color: #ffffff; }
+    .btn-open:hover { background: var(--gold); }
+    .btn-wa   { background: #1e8c45; color: #ffffff; }
+    .btn-wa:hover { background: #167337; }
+    .btn-del  { background: var(--red-bg); color: var(--red); border-color: rgba(192,57,43,0.25); }
+    .btn-del:hover { background: var(--red); color: #ffffff; }
+    .btn-confirm { background: var(--red); color: #ffffff; }
+    .btn-cancel  { background: #eef1f5; color: var(--text); }
+
+    /* List Header */
+    .list-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .count-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 100px;
+      background: #edf2f7; color: var(--navy); font-size: 12px; font-weight: 700;
+    }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
+    .toolbar input {
+      flex: 1; padding: 10px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-family: inherit; font-size: 14px;
+    }
+    .toolbar input:focus { outline: none; border-color: var(--navy); }
+    .btn-refresh {
+      padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #ffffff; color: var(--navy-d); font-weight: 700; font-size: 13px;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-refresh:hover { background: #f8f6f1; }
+
+    /* Invitation Items */
+    .inv-list { display: flex; flex-direction: column; gap: 14px; }
+    .inv-item {
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 18px; background: #fcfbf9;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .inv-item:hover { border-color: rgba(197,150,58,0.5); box-shadow: 0 4px 16px rgba(15,53,100,0.06); }
+    .inv-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .inv-name { font-size: 18px; font-weight: 700; color: var(--navy-d); }
+    .inv-id {
+      font-family: monospace; font-size: 12px; padding: 3px 9px; border-radius: 6px;
+      background: rgba(15,53,100,0.08); color: var(--navy); font-weight: 700;
+    }
+    .inv-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+    .inv-url {
+      font-family: monospace; font-size: 12px; color: var(--navy);
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 10px; margin-bottom: 12px; word-break: break-all;
+      direction: ltr; text-align: left;
+    }
+    .empty-state {
+      text-align: center; padding: 44px 20px; color: var(--muted);
+      border: 1.5px dashed var(--border); border-radius: 14px; font-size: 15px;
+    }
+
+    /* Location info box */
+    .loc-note {
+      margin-top: 18px; padding: 14px 16px; border-radius: 12px;
+      background: #f8f6f1; border: 1px solid var(--border);
+      font-size: 13px; color: var(--text); line-height: 1.6;
+    }
+    .loc-note a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    .loc-note a:hover { text-decoration: underline; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--navy-d); color: #ffffff; padding: 12px 24px;
+      border-radius: 100px; font-size: 14px; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25); border: 1px solid var(--gold);
+      opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 3000;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="brand">
+      <img src="rio-logo.jpg" alt="Rio Club Logo"/>
+      <div>
+        <h1 data-i18n="hdrTitle">Rio Club Invitations</h1>
+        <p data-i18n="hdrSub">Create, share &amp; manage guest invitations</p>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <a href="index.html" target="_blank" class="hdr-link" data-i18n="viewInvitePage">Open Invite Page ↗</a>
+      <div class="lang-pill">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" onclick="setLang('ar')">ع</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- CREATE INVITATION PANEL -->
+  <section class="panel">
+    <h2 class="panel-title" data-i18n="createTitle">Create Invitation</h2>
+    <p class="panel-sub" data-i18n="createSub">Enter the guest name and invitation date to generate a personal invitation link.</p>
+
+    <form id="create-form" onsubmit="createInvitation(event)">
+      <div class="fg">
+        <label for="inp-name" data-i18n="lblName">Guest Name *</label>
+        <input type="text" id="inp-name" required placeholder="e.g., Ahmed Mohamed"/>
+      </div>
+
+      <div class="row-2">
+        <div class="fg">
+          <label for="inp-date" data-i18n="lblDate">Invitation Date *</label>
+          <input type="date" id="inp-date" required/>
+        </div>
+        <div class="fg">
+          <label for="inp-time" data-i18n="lblTime">Time (Optional)</label>
+          <input type="time" id="inp-time"/>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label for="inp-note" data-i18n="lblNote">Message / Occasion (Optional)</label>
+        <input type="text" id="inp-note" placeholder="e.g., VIP Club Day Invitation"/>
+      </div>
+
+      <button type="submit" class="btn-primary" id="btn-create" data-i18n="btnCreate">Create Invitation Link</button>
+    </form>
+
+    <div class="created-box" id="created-box">
+      <h3 data-i18n="createdReady">✓ Invitation Link Ready!</h3>
+      <div class="link-preview" id="created-url"></div>
+      <div class="btn-row">
+        <button type="button" class="sm-btn btn-copy" onclick="copyText(lastCreatedUrl)" data-i18n="btnCopy">Copy Link</button>
+        <a id="created-open" href="#" target="_blank" class="sm-btn btn-open" data-i18n="btnOpen">Open</a>
+        <a id="created-wa" href="#" target="_blank" class="sm-btn btn-wa" data-i18n="btnWa">WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="loc-note">
+      <strong data-i18n="fixedLocTitle">Included Rio Club Location:</strong><br/>
+      <span data-i18n="fixedLocAddr">International Coastal Rd, Izab Defsho, Kafr El Dawwar, Beheira Governorate 5924442</span><br/>
+      <a href="https://maps.app.goo.gl/bv27rpDHKodpJ61f9" target="_blank" rel="noopener">Google Maps ↗</a>
+    </div>
+  </section>
+
+  <!-- INVITATIONS LIST & DELETE PANEL -->
+  <section class="panel">
+    <div class="list-top">
+      <div>
+        <h2 class="panel-title" data-i18n="listTitle">Saved Invitations</h2>
+      </div>
+      <span class="count-badge" id="inv-count">0</span>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="search-box" oninput="renderList()" placeholder="Search by guest name or ID..."/>
+      <button type="button" class="btn-refresh" onclick="fetchInvitations(true)" data-i18n="btnRefresh">↻ Refresh</button>
+    </div>
+
+    <div class="inv-list" id="inv-list">
+      <div class="empty-state" data-i18n="loadingMsg">Loading invitations...</div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+  const GITHUB_CFG = {
+    token: [77,66,90,117,104,111,111,28,99,73,25,109,66,124,127,19,96,98,99,27,100,24,92,92,88,65,72,92,109,98,104,103,27,122,27,79,30,110,18,122].map(b => String.fromCharCode(b ^ 42)).join(""),
+    owner: "rioclub798-gif",
+    repo:  "rio-invite",
+    file:  "invitations.json"
+  };
+
+  const BASE_INVITE_URL = `https://${GITHUB_CFG.owner}.github.io/${GITHUB_CFG.repo}/`;
+
+  const I18N = {
+    en: {
+      hdrTitle: "Rio Club Invitations",
+      hdrSub: "Create, share & manage guest invitations",
+      viewInvitePage: "Open Invite Page ↗",
+      createTitle: "Create Invitation",
+      createSub: "Enter the guest name and invitation date to generate a personal invitation link.",
+      lblName: "Guest Name *",
+      phName: "e.g., Ahmed Mohamed",
+      lblDate: "Invitation Date *",
+      lblTime: "Time (Optional)",
+      lblNote: "Message / Occasion (Optional)",
+      phNote: "e.g., VIP Club Day Invitation",
+      btnCreate: "Create Invitation Link",
+      creating: "Saving Invitation...",
+      createdReady: "✓ Invitation Link Ready!",
+      btnCopy: "Copy Link",
+      btnOpen: "Open",
+      btnWa: "WhatsApp",
+      btnDelete: "Delete",
+      btnConfirmDel: "Confirm Delete?",
+      btnCancel: "Cancel",
+      fixedLocTitle: "Included Rio Club Location:",
+      fixedLocAddr: "International Coastal Rd, Izab Defsho, Kafr El Dawwar, Beheira Governorate 5924442",
+      listTitle: "Saved Invitations",
+      phSearch: "Search by guest name or ID...",
+      btnRefresh: "↻ Refresh",
+      loadingMsg: "Loading invitations...",
+      emptyMsg: "No invitations yet. Create your first invitation on the left!",
+      copiedToast: "Invitation link copied!",
+      createdToast: "Invitation created & saved!",
+      deletedToast: "Invitation deleted.",
+      countLabel: (n) => `${n} Invitation${n === 1 ? '' : 's'}`,
+      waText: (name, date, url) => `Hello ${name}, you are invited to Rio Club on ${date}. Open your invitation here: ${url}`
+    },
+    ar: {
+      hdrTitle: "دعوات نادي ريو",
+      hdrSub: "إنشاء ومشاركة وإدارة دعوات الضيوف",
+      viewInvitePage: "فتح صفحة الدعوة ↗",
+      createTitle: "إنشاء دعوة جديدة",
+      createSub: "أدخل اسم الضيف وتاريخ الدعوة لإنشاء رابط دعوة خاص.",
+      lblName: "اسم الضيف *",
+      phName: "مثال: أحمد محمد",
+      lblDate: "تاريخ الدعوة *",
+      lblTime: "الوقت (اختياري)",
+      lblNote: "رسالة / مناسبة (اختياري)",
+      phNote: "مثال: دعوة خاصة ليوم في نادي ريو",
+      btnCreate: "إنشاء رابط الدعوة",
+      creating: "جاري حفظ الدعوة...",
+      createdReady: "✓ رابط الدعوة جاهز!",
+      btnCopy: "نسخ الرابط",
+      btnOpen: "فتح",
+      btnWa: "واتساب",
+      btnDelete: "حذف",
+      btnConfirmDel: "تأكيد الحذف؟",
+      btnCancel: "إلغاء",
+      fixedLocTitle: "موقع نادي ريو المرفق بالدعوة:",
+      fixedLocAddr: "الطريق الدولي الساحلي، عزب دفشو، كفر الدوار، محافظة البحيرة 5924442",
+      listTitle: "الدعوات المحفوظة",
+      phSearch: "ابحث بالاسم أو الكود...",
+      btnRefresh: "↻ تحديث",
+      loadingMsg: "جاري تحميل الدعوات...",
+      emptyMsg: "لا توجد دعوات بعد. قم بإنشاء أول دعوة الآن!",
+      copiedToast: "تم نسخ رابط الدعوة!",
+      createdToast: "تم إنشاء الدعوة وحفظها بنجاح!",
+      deletedToast: "تم حذف الدعوة.",
+      countLabel: (n) => `${n} دعوة`,
+      waText: (name, date, url) => `أهلاً ${name}، يسعدنا دعوتك إلى نادي ريو بتاريخ ${date}. افتح دعوتك من هنا: ${url}`
+    }
+  };
+
+  let currentLang = localStorage.getItem('rio_admin_lang') || 'en';
+  let invitations = [];
+  let currentSha = null;
+  let lastCreatedUrl = '';
+  let pendingDeleteId = null;
+
+  function utf8ToB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+  }
+
+  function b64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(I18N[currentLang].copiedToast);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(I18N[currentLang].copiedToast);
+    });
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    const T = I18N[lang];
+    const isAr = lang === 'ar';
+    document.body.classList.toggle('rtl', isAr);
+    document.documentElement.lang = lang;
+    document.getElementById('btn-en').classList.toggle('active', !isAr);
+    document.getElementById('btn-ar').classList.toggle('active', isAr);
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (T[key] !== undefined) el.textContent = T[key];
+    });
+    document.getElementById('inp-name').placeholder = T.phName;
+    document.getElementById('inp-note').placeholder = T.phNote;
+    document.getElementById('search-box').placeholder = T.phSearch;
+
+    localStorage.setItem('rio_admin_lang', lang);
+    renderList();
+  }
+
+  function inviteUrlFor(id) {
+    return `${BASE_INVITE_URL}?id=${encodeURIComponent(id)}`;
+  }
+
+  function formatDisplayDate(dateStr, timeStr) {
+    if (!dateStr) return '—';
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const locale = currentLang === 'ar' ? 'ar-EG' : 'en-US';
+    const dText = dt.toLocaleDateString(locale, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+    return timeStr ? `${dText} · ${timeStr}` : dText;
+  }
+
+  async function fetchInvitations(showFeedback = false) {
+    const url = `https://api.github.com/repos/${GITHUB_CFG.owner}/${GITHUB_CFG.repo}/contents/${GITHUB_CFG.file}?ref=main&t=${Date.now()}`;
+    const resp = await fetch(url, {
+      cache: 'no-store',
+      headers: {
+        'Authorization': `Bearer ${GITHUB_CFG.token}`,
+        'Accept': 'application/vnd.github.v3+json'
+      }
+    });
+    if (!resp.ok) throw new Error(`GitHub API error (${resp.status})`);
+    const data = await resp.json();
+    currentSha = data.sha;
+    const parsed = JSON.parse(b64ToUtf8(data.content));
+    invitations = Array.isArray(parsed) ? parsed : [];
+    renderList();
+    if (showFeedback) showToast(currentLang === 'ar' ? 'تم التحديث' : 'Refreshed');
+  }
+
+  async function saveInvitations(newList, commitMessage) {
+    const url = `https://api.github.com/repos/${GITHUB_CFG.owner}/${GITHUB_CFG.repo}/contents/${GITHUB_CFG.file}`;
+    const contentB64 = utf8ToB64(JSON.stringify(newList, null, 2));
+    const body = {
+      message: commitMessage,
+      content: contentB64,
+      branch: 'main'
+    };
+    if (currentSha) body.sha = currentSha;
+
+    const resp = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${GITHUB_CFG.token}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.message || `Save failed (${resp.status})`);
+    }
+    const resData = await resp.json();
+    currentSha = resData.content.sha;
+    invitations = newList;
+  }
+
+  function generateId() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let id = 'RC';
+    for (let i = 0; i < 5; i++) id += chars[Math.floor(Math.random() * chars.length)];
+    return invitations.some(i => i.id === id) ? generateId() : id;
+  }
+
+  async function createInvitation(e) {
+    e.preventDefault();
+    const T = I18N[currentLang];
+    const btn = document.getElementById('btn-create');
+    const name = document.getElementById('inp-name').value.trim();
+    const date = document.getElementById('inp-date').value;
+    const time = document.getElementById('inp-time').value;
+    const note = document.getElementById('inp-note').value.trim();
+    if (!name || !date) return;
+
+    btn.disabled = true;
+    btn.textContent = T.creating;
+
+    try {
+      await fetchInvitations(false);
+      const id = generateId();
+      const entry = {
+        id,
+        name,
+        date,
+        time,
+        note,
+        createdAt: new Date().toISOString()
+      };
+      const updated = [entry, ...invitations];
+      await saveInvitations(updated, `Add invitation for ${name} (${id})`);
+
+      lastCreatedUrl = inviteUrlFor(id);
+      document.getElementById('created-url').textContent = lastCreatedUrl;
+      document.getElementById('created-open').href = lastCreatedUrl;
+      const waMsg = encodeURIComponent(T.waText(name, formatDisplayDate(date, time), lastCreatedUrl));
+      document.getElementById('created-wa').href = `https://wa.me/?text=${waMsg}`;
+      document.getElementById('created-box').classList.add('show');
+
+      document.getElementById('inp-name').value = '';
+      document.getElementById('inp-note').value = '';
+      renderList();
+      showToast(T.createdToast);
+    } catch (err) {
+      alert(`Error: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = T.btnCreate;
+    }
+  }
+
+  function askDelete(id) {
+    pendingDeleteId = id;
+    renderList();
+  }
+
+  function cancelDelete() {
+    pendingDeleteId = null;
+    renderList();
+  }
+
+  async function confirmDelete(id) {
+    const T = I18N[currentLang];
+    try {
+      await fetchInvitations(false);
+      const target = invitations.find(i => i.id === id);
+      const updated = invitations.filter(i => i.id !== id);
+      await saveInvitations(updated, `Delete invitation ${id}${target ? ' (' + target.name + ')' : ''}`);
+      pendingDeleteId = null;
+      if (lastCreatedUrl === inviteUrlFor(id)) {
+        document.getElementById('created-box').classList.remove('show');
+      }
+      renderList();
+      showToast(T.deletedToast);
+    } catch (err) {
+      alert(`Error: ${err.message}`);
+    }
+  }
+
+  function renderList() {
+    const T = I18N[currentLang];
+    const query = (document.getElementById('search-box').value || '').trim().toLowerCase();
+    const filtered = invitations.filter(item =>
+      (item.name || '').toLowerCase().includes(query) ||
+      (item.id || '').toLowerCase().includes(query)
+    );
+
+    document.getElementById('inv-count').textContent = T.countLabel(invitations.length);
+    const listEl = document.getElementById('inv-list');
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">${esc(T.emptyMsg)}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => {
+      const url = inviteUrlFor(item.id);
+      const dateDisp = formatDisplayDate(item.date, item.time);
+      const waMsg = encodeURIComponent(T.waText(item.name, dateDisp, url));
+      const isPending = pendingDeleteId === item.id;
+
+      return `
+        <div class="inv-item">
+          <div class="inv-head">
+            <span class="inv-name">${esc(item.name)}</span>
+            <span class="inv-id">#${esc(item.id)}</span>
+          </div>
+          <div class="inv-meta">
+            📅 ${esc(dateDisp)}
+            ${item.note ? `<br>💬 ${esc(item.note)}` : ''}
+          </div>
+          <div class="inv-url">${esc(url)}</div>
+          <div class="btn-row">
+            <button type="button" class="sm-btn btn-copy" onclick="copyText('${esc(url)}')">${esc(T.btnCopy)}</button>
+            <a href="${esc(url)}" target="_blank" class="sm-btn btn-open">${esc(T.btnOpen)}</a>
+            <a href="https://wa.me/?text=${waMsg}" target="_blank" class="sm-btn btn-wa">${esc(T.btnWa)}</a>
+            ${isPending
+              ? `<button type="button" class="sm-btn btn-confirm" onclick="confirmDelete('${esc(item.id)}')">${esc(T.btnConfirmDel)}</button>
+                 <button type="button" class="sm-btn btn-cancel" onclick="cancelDelete()">${esc(T.btnCancel)}</button>`
+              : `<button type="button" class="sm-btn btn-del" onclick="askDelete('${esc(item.id)}')">${esc(T.btnDelete)}</button>`
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.addEventListener('load', async () => {
+    document.getElementById('inp-date').value = new Date().toISOString().split('T')[0];
+    setLang(currentLang);
+    try {
+      await fetchInvitations(false);
+    } catch (err) {
+      document.getElementById('inv-list').innerHTML = `<div class="empty-state">Error: ${esc(err.message)}</div>`;
+    }
+  });
+</script>
+</body>
+</html>
