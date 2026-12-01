@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -310,17 +310,21 @@
       position: relative;
       overflow: hidden;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 90px 24px 80px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(30, 140, 69, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 80% 25%, rgba(229, 185, 92, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, rgba(15, 53, 100, 0.9) 0%, #07162c 100%);
-      background-color: var(--navy-d);
+      text-align: center; padding: 90px 24px 90px;
+      background-color: #07162c;
     }
     .hero::before {
       content: '';
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(8,24,48,0.48) 0%, rgba(7,20,40,0.78) 100%),
+        url('rio-bg.jpg') center/cover no-repeat;
+      opacity: 0.92;
+    }
+    .hero::after {
+      content: '';
       position: absolute; inset: 18px; z-index: 0;
-      border: 1px solid rgba(229, 185, 92, 0.3);
+      border: 1px solid rgba(229, 185, 92, 0.35);
       border-radius: 16px;
       pointer-events: none;
     }
@@ -374,15 +378,18 @@
     }
     body.rtl .hero-note { font-family: 'Cairo', sans-serif; font-size: 17px; }
 
+    .hero-pills {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px;
+      animation: fadeInDown 0.9s ease 0.65s both;
+    }
     .hero-date-pill {
       display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
-      padding: 12px 26px; border-radius: 100px;
-      background: rgba(255,255,255,0.08);
-      border: 1.5px solid rgba(229,185,92,0.55);
+      padding: 12px 24px; border-radius: 100px;
+      background: rgba(7,22,44,0.52);
+      border: 1.5px solid rgba(229,185,92,0.65);
       backdrop-filter: blur(8px);
       color: #ffffff;
       font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 2px;
-      animation: fadeInDown 0.9s ease 0.65s both;
     }
     body.rtl .hero-date-pill { font-family: 'Cairo', sans-serif; font-size: 16px; letter-spacing: 0; font-weight: 600; }
 
@@ -433,32 +440,14 @@
       }
     }
 
-    /* COUNTDOWN */
-    .s-cd { background: var(--parchm); }
-    .cd-wrap { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto; }
-    .cd-box {
-      background: #ffffff; border: 1px solid rgba(197,150,58,0.35);
-      border-radius: 12px; padding: 20px 22px; min-width: 92px; text-align: center;
-      box-shadow: 0 6px 20px rgba(15,53,100,0.07);
-    }
-    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--navy-d); line-height: 1; display: block; }
-    body.rtl .cd-num { font-family: 'Cairo', sans-serif; font-size: 40px; }
-    .cd-lbl { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-d); margin-top: 6px; display: block; font-weight: 700; }
-    body.rtl .cd-lbl { font-family: 'Cairo', sans-serif; letter-spacing: 0; font-size: 13px; }
-    .cd-today-msg {
-      display: none; text-align: center; font-family: 'Cormorant Garamond', serif;
-      font-size: 28px; font-weight: 700; color: var(--green);
-      background: #ffffff; border: 1.5px solid rgba(30,140,69,0.35);
-      padding: 20px 28px; border-radius: 14px; max-width: 460px; margin: 0 auto;
-    }
-    body.rtl .cd-today-msg { font-family: 'Cairo', sans-serif; font-size: 22px; }
-
     /* DETAILS */
     .s-det { background: var(--cream); }
-    .det-grid { display: grid; gap: 28px; max-width: 640px; margin: 0 auto; }
+    .det-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 700px; margin: 0 auto; }
+    .det-card-wide { grid-column: 1 / -1; }
+    @media (max-width: 600px) { .det-grid { grid-template-columns: 1fr; } }
     .det-card {
-      background: #ffffff; border-radius: 18px; padding: 36px 28px;
-      display: flex; flex-direction: column; align-items: center; text-align: center;
+      background: #ffffff; border-radius: 18px; padding: 34px 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       border: 1px solid rgba(197,150,58,0.3);
       box-shadow: 0 8px 28px rgba(15,53,100,0.06);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -541,14 +530,14 @@
     }
   </style>
 </head>
-<body>
+<body class="rtl">
 
 <div id="petals-container"></div>
 
 <!-- Language Toggle (fixed, always visible) -->
 <div id="lang-toggle">
-  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-  <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">ع</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+  <button class="lang-btn active" id="btn-ar" onclick="setLang('ar')">ع</button>
 </div>
 
 <!-- ══ ENVELOPE INTRO ══ -->
@@ -629,34 +618,26 @@
     <p class="hero-badge" data-i18n="officialInvite">Rio Club · Official Invitation</p>
     <p class="hero-welcome" data-i18n="welcomePrefix">We are delighted to invite</p>
     <h1 class="hero-guest-name" id="hero-guest-name">Valued Guest</h1>
-    <p class="hero-note" id="hero-note" data-i18n="defaultNote">You are warmly welcomed as our honored guest at Rio Club.</p>
-    <div class="hero-date-pill">
-      <span>📅</span>
-      <span id="hero-date-display">—</span>
+    <p class="hero-note" id="hero-note" data-i18n="defaultNote">أهلاً بكم ضيوفاً أعزاء في نادي ريو.</p>
+    <div class="hero-pills">
+      <div class="hero-date-pill">
+        <span>📅</span>
+        <span id="hero-date-display">—</span>
+      </div>
+      <div class="hero-date-pill">
+        <span>👥</span>
+        <span id="hero-guests-display">—</span>
+      </div>
     </div>
     <div class="hero-cta" onclick="scrollToEl('s-det')">
-      <span data-i18n="seeDetails">View Details &amp; Location</span>
+      <span data-i18n="seeDetails">عرض التفاصيل والموقع</span>
     </div>
-  </section>
-
-  <!-- COUNTDOWN -->
-  <section class="s-cd reveal-on-scroll" id="s-cd">
-    <span class="sec-label" data-i18n="cdLabel">Save The Date</span>
-    <h2 class="sec-title" data-i18n="cdTitle">Countdown</h2>
-    <div class="gold-div"><div class="gold-div-line"></div><span class="gold-div-gem">✦</span><div class="gold-div-line"></div></div>
-    <div class="cd-wrap" id="cd-wrap">
-      <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl" data-i18n="cdDays">Days</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl" data-i18n="cdHours">Hours</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl" data-i18n="cdMins">Minutes</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl" data-i18n="cdSecs">Seconds</span></div>
-    </div>
-    <div class="cd-today-msg" id="cd-today-msg" data-i18n="welcomeToday">We look forward to welcoming you at Rio Club!</div>
   </section>
 
   <!-- DETAILS -->
   <section class="s-det reveal-on-scroll" id="s-det">
-    <span class="sec-label" data-i18n="detLabel">Invitation Information</span>
-    <h2 class="sec-title" data-i18n="detTitle">Date &amp; Location</h2>
+    <span class="sec-label" data-i18n="detLabel">بيانات الدعوة</span>
+    <h2 class="sec-title" data-i18n="detTitle">الموعد والمكان</h2>
     <div class="gold-div"><div class="gold-div-line"></div><span class="gold-div-gem">✦</span><div class="gold-div-line"></div></div>
     <div class="det-grid">
       <div class="det-card">
@@ -664,11 +645,16 @@
           <div class="cal-hdr" id="cal-icon-month">RIO</div>
           <div class="cal-body" id="cal-icon-day">★</div>
         </div>
-        <h3 data-i18n="dateCardTitle">Invitation Date</h3>
+        <h3 data-i18n="dateCardTitle">تاريخ الدعوة</h3>
         <p id="card-date-body">—</p>
-        <button type="button" onclick="addToCalendar(event)" class="act-btn gold-btn" data-i18n="addCal">Add to Calendar</button>
+        <button type="button" onclick="addToCalendar(event)" class="act-btn gold-btn" data-i18n="addCal">أضف للتقويم</button>
       </div>
       <div class="det-card">
+        <div class="det-icon">👥</div>
+        <h3 data-i18n="guestsCardTitle">عدد الأفراد</h3>
+        <p id="card-guests-body">—</p>
+      </div>
+      <div class="det-card det-card-wide">
         <div class="det-icon">📍</div>
         <h3 data-i18n="venueCardTitle">Rio Club Location</h3>
         <p data-i18n="venueCardBody">
@@ -712,13 +698,11 @@
       welcomePrefix: "We are delighted to invite",
       defaultNote: "You are warmly welcomed as our honored guest at Rio Club.",
       seeDetails: "View Details & Location",
-      cdLabel: "Save The Date",
-      cdTitle: "Countdown",
-      cdDays: "Days", cdHours: "Hours", cdMins: "Minutes", cdSecs: "Seconds",
-      welcomeToday: "We look forward to welcoming you at Rio Club!",
       detLabel: "Invitation Information",
-      detTitle: "Date & Location",
+      detTitle: "Date, Guests & Location",
       dateCardTitle: "Invitation Date",
+      guestsCardTitle: "Number of People",
+      guestsCountText: (n) => `${n} ${Number(n) === 1 ? 'Person' : 'People'}`,
       addCal: "Add to Calendar",
       venueCardTitle: "Rio Club Location",
       venueCardBody: "<strong>Rio Club</strong><br>International Coastal Rd, Izab Defsho,<br>Kafr El Dawwar, Beheira Governorate 5924442",
@@ -737,13 +721,11 @@
       welcomePrefix: "يسعدنا ويشرفنا دعوة",
       defaultNote: "أهلاً بكم ضيوفاً أعزاء في نادي ريو.",
       seeDetails: "عرض التفاصيل والموقع",
-      cdLabel: "احفظ التاريخ",
-      cdTitle: "العد التنازلي",
-      cdDays: "أيام", cdHours: "ساعات", cdMins: "دقائق", cdSecs: "ثواني",
-      welcomeToday: "نتشرف باستقبالكم في نادي ريو!",
       detLabel: "بيانات الدعوة",
-      detTitle: "الموعد والمكان",
+      detTitle: "الموعد وعدد الأفراد والموقع",
       dateCardTitle: "تاريخ الدعوة",
+      guestsCardTitle: "عدد الأفراد",
+      guestsCountText: (n) => Number(n) === 1 ? 'فرد واحد (1)' : (Number(n) === 2 ? 'فردان (2)' : `${n} أفراد`),
       addCal: "أضف للتقويم",
       venueCardTitle: "موقع نادي ريو",
       venueCardBody: "<strong>نادي ريو - Rio Club</strong><br>الطريق الدولي الساحلي، عزب دفشو،<br>كفر الدوار، محافظة البحيرة 5924442",
@@ -752,15 +734,15 @@
     }
   };
 
-  let currentLang = localStorage.getItem('rio_invite_lang') || 'en';
+  let currentLang = localStorage.getItem('rio_invite_lang_v2') || 'ar';
   let inviteReady = !new URLSearchParams(window.location.search).get('id');
   let activeInvite = {
     name: '',
     date: new Date().toISOString().split('T')[0],
     time: '',
+    guests: 1,
     note: ''
   };
-  let cdInterval = null;
 
   function b64ToUtf8(b64) {
     const bin = atob(b64.replace(/\s/g, ''));
@@ -799,6 +781,11 @@
     document.getElementById('hero-date-display').textContent = formatted;
     document.getElementById('card-date-body').innerHTML = formatted.replace(' · ', '<br>');
 
+    const guestsNum = activeInvite.guests || 1;
+    const guestsLabel = T.guestsCountText(guestsNum);
+    document.getElementById('hero-guests-display').textContent = guestsLabel;
+    document.getElementById('card-guests-body').textContent = guestsLabel;
+
     // Dynamic Calendar Badge
     if (activeInvite.date) {
       const [y, m, d] = activeInvite.date.split('-').map(Number);
@@ -831,7 +818,7 @@
     });
 
     updateDynamicInviteDisplay();
-    localStorage.setItem('rio_invite_lang', lang);
+    localStorage.setItem('rio_invite_lang_v2', lang);
   }
 
   async function loadInvitationFromRepo() {
@@ -909,7 +896,6 @@
         screen.classList.add('hidden');
         const mc = document.getElementById('main-content');
         mc.classList.add('visible');
-        startCountdown();
         initScrollReveal();
         for (let i = 0; i < 6; i++) spawnSparkle();
         setInterval(spawnSparkle, 2500);
@@ -921,28 +907,6 @@
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   }
 
-  function startCountdown() {
-    if (!activeInvite.date) return;
-    const timePart = activeInvite.time ? `${activeInvite.time}:00` : '12:00:00';
-    const target = new Date(`${activeInvite.date}T${timePart}`);
-
-    function tick() {
-      const diff = target - new Date();
-      if (isNaN(diff) || diff <= 0) {
-        document.getElementById('cd-wrap').style.display = 'none';
-        document.getElementById('cd-today-msg').style.display = 'block';
-        if (cdInterval) clearInterval(cdInterval);
-        return;
-      }
-      document.getElementById('cd-d').textContent = String(Math.floor(diff / 864e5)).padStart(2, '0');
-      document.getElementById('cd-h').textContent = String(Math.floor((diff % 864e5) / 36e5)).padStart(2, '0');
-      document.getElementById('cd-m').textContent = String(Math.floor((diff % 36e5) / 6e4)).padStart(2, '0');
-      document.getElementById('cd-s').textContent = String(Math.floor((diff % 6e4) / 1e3)).padStart(2, '0');
-    }
-    tick();
-    cdInterval = setInterval(tick, 1000);
-  }
-
   function addToCalendar(e) {
     if (e) e.preventDefault();
     const dStr = (activeInvite.date || new Date().toISOString().split('T')[0]).replace(/-/g, '');
@@ -951,6 +915,7 @@
     const endH = String((startH + 4) % 24).padStart(2, '0');
     const tEnd = activeInvite.time ? endH + activeInvite.time.split(':')[1] + '00' : '180000';
     const guest = activeInvite.name || 'Guest';
+    const guestsCount = activeInvite.guests || 1;
 
     const icsContent = [
       'BEGIN:VCALENDAR',
@@ -958,7 +923,7 @@
       'PRODID:-//Rio Club Invitation//EN',
       'BEGIN:VEVENT',
       `SUMMARY:Rio Club Invitation - ${guest}`,
-      `DESCRIPTION:${activeInvite.note || 'Official Invitation to Rio Club'}`,
+      `DESCRIPTION:${activeInvite.note || 'Official Invitation to Rio Club'} (${guestsCount} People)`,
       'LOCATION:Rio Club, International Coastal Rd, Izab Defsho, Kafr El Dawwar, Beheira Governorate 5924442',
       `DTSTART:${dStr}T${tStart}`,
       `DTEND:${dStr}T${tEnd}`,

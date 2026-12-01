@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -115,6 +115,46 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 440px) { .row-2 { grid-template-columns: 1fr; } }
 
+    /* Input with integrated clickable Calendar / Clock icon */
+    .picker-wrap { position: relative; display: flex; align-items: center; }
+    .picker-wrap input[type="date"],
+    .picker-wrap input[type="time"] {
+      direction: ltr;
+      text-align: left;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+    .picker-wrap input[type="date"]::-webkit-calendar-picker-indicator,
+    .picker-wrap input[type="time"]::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      right: 0;
+      width: 42px;
+      height: 100%;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .picker-icon-btn {
+      position: absolute;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(15, 53, 100, 0.08);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .picker-wrap:hover .picker-icon-btn {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
     .btn-primary {
       width: 100%; padding: 13px 20px; border: none; border-radius: 12px;
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-d) 100%);
@@ -229,22 +269,22 @@
     @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body>
+<body class="rtl">
 
 <header>
   <div class="hdr-inner">
     <div class="brand">
       <img src="rio-logo.jpg" alt="Rio Club Logo"/>
       <div>
-        <h1 data-i18n="hdrTitle">Rio Club Invitations</h1>
-        <p data-i18n="hdrSub">Create, share &amp; manage guest invitations</p>
+        <h1 data-i18n="hdrTitle">دعوات نادي ريو</h1>
+        <p data-i18n="hdrSub">إنشاء ومشاركة وإدارة دعوات الضيوف</p>
       </div>
     </div>
     <div class="hdr-actions">
-      <a href="index.html" target="_blank" class="hdr-link" data-i18n="viewInvitePage">Open Invite Page ↗</a>
+      <a href="index.html" target="_blank" class="hdr-link" data-i18n="viewInvitePage">فتح صفحة الدعوة ↗</a>
       <div class="lang-pill">
-        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button id="btn-ar" onclick="setLang('ar')">ع</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" class="active" onclick="setLang('ar')">ع</button>
       </div>
     </div>
   </div>
@@ -253,32 +293,56 @@
 <main class="container">
   <!-- CREATE INVITATION PANEL -->
   <section class="panel">
-    <h2 class="panel-title" data-i18n="createTitle">Create Invitation</h2>
-    <p class="panel-sub" data-i18n="createSub">Enter the guest name and invitation date to generate a personal invitation link.</p>
+    <h2 class="panel-title" data-i18n="createTitle">إنشاء دعوة جديدة</h2>
+    <p class="panel-sub" data-i18n="createSub">أدخل اسم الضيف وتاريخ الدعوة وعدد الأفراد لإنشاء رابط دعوة خاص.</p>
 
     <form id="create-form" onsubmit="createInvitation(event)">
       <div class="fg">
-        <label for="inp-name" data-i18n="lblName">Guest Name *</label>
-        <input type="text" id="inp-name" required placeholder="e.g., Ahmed Mohamed"/>
+        <label for="inp-name" data-i18n="lblName">اسم الضيف *</label>
+        <input type="text" id="inp-name" required placeholder="مثال: أحمد محمد"/>
       </div>
 
       <div class="row-2">
         <div class="fg">
-          <label for="inp-date" data-i18n="lblDate">Invitation Date *</label>
-          <input type="date" id="inp-date" required/>
+          <label for="inp-date" data-i18n="lblDate">تاريخ الدعوة *</label>
+          <div class="picker-wrap">
+            <input type="date" id="inp-date" required onclick="openPicker('inp-date')"/>
+            <button type="button" class="picker-icon-btn" onclick="openPicker('inp-date')" aria-label="اختر التاريخ">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="fg">
-          <label for="inp-time" data-i18n="lblTime">Time (Optional)</label>
-          <input type="time" id="inp-time"/>
+          <label for="inp-time" data-i18n="lblTime">الوقت (اختياري)</label>
+          <div class="picker-wrap">
+            <input type="time" id="inp-time" onclick="openPicker('inp-time')"/>
+            <button type="button" class="picker-icon-btn" onclick="openPicker('inp-time')" aria-label="اختر الوقت">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="fg">
-        <label for="inp-note" data-i18n="lblNote">Message / Occasion (Optional)</label>
-        <input type="text" id="inp-note" placeholder="e.g., VIP Club Day Invitation"/>
+      <div class="row-2">
+        <div class="fg">
+          <label for="inp-guests" data-i18n="lblGuests">عدد الأفراد *</label>
+          <input type="number" id="inp-guests" min="1" max="500" value="1" required/>
+        </div>
+        <div class="fg">
+          <label for="inp-note" data-i18n="lblNote">رسالة / مناسبة (اختياري)</label>
+          <input type="text" id="inp-note" placeholder="مثال: دعوة خاصة ليوم في نادي ريو"/>
+        </div>
       </div>
 
-      <button type="submit" class="btn-primary" id="btn-create" data-i18n="btnCreate">Create Invitation Link</button>
+      <button type="submit" class="btn-primary" id="btn-create" data-i18n="btnCreate">إنشاء رابط الدعوة</button>
     </form>
 
     <div class="created-box" id="created-box">
@@ -336,13 +400,15 @@
       hdrSub: "Create, share & manage guest invitations",
       viewInvitePage: "Open Invite Page ↗",
       createTitle: "Create Invitation",
-      createSub: "Enter the guest name and invitation date to generate a personal invitation link.",
+      createSub: "Enter guest name, date, and number of people to generate a personal invitation link.",
       lblName: "Guest Name *",
       phName: "e.g., Ahmed Mohamed",
       lblDate: "Invitation Date *",
       lblTime: "Time (Optional)",
+      lblGuests: "Number of People *",
       lblNote: "Message / Occasion (Optional)",
       phNote: "e.g., VIP Club Day Invitation",
+      guestsBadge: (n) => `${n} ${Number(n) === 1 ? 'Person' : 'People'}`,
       btnCreate: "Create Invitation Link",
       creating: "Saving Invitation...",
       createdReady: "✓ Invitation Link Ready!",
@@ -358,25 +424,27 @@
       phSearch: "Search by guest name or ID...",
       btnRefresh: "↻ Refresh",
       loadingMsg: "Loading invitations...",
-      emptyMsg: "No invitations yet. Create your first invitation on the left!",
+      emptyMsg: "No invitations yet. Create your first invitation!",
       copiedToast: "Invitation link copied!",
       createdToast: "Invitation created & saved!",
       deletedToast: "Invitation deleted.",
       countLabel: (n) => `${n} Invitation${n === 1 ? '' : 's'}`,
-      waText: (name, date, url) => `Hello ${name}, you are invited to Rio Club on ${date}. Open your invitation here: ${url}`
+      waText: (name, date, guests, url) => `Hello ${name}, you are invited to Rio Club on ${date} (${guests} ${Number(guests) === 1 ? 'person' : 'people'}). Open your invitation here: ${url}`
     },
     ar: {
       hdrTitle: "دعوات نادي ريو",
       hdrSub: "إنشاء ومشاركة وإدارة دعوات الضيوف",
       viewInvitePage: "فتح صفحة الدعوة ↗",
       createTitle: "إنشاء دعوة جديدة",
-      createSub: "أدخل اسم الضيف وتاريخ الدعوة لإنشاء رابط دعوة خاص.",
+      createSub: "أدخل اسم الضيف وتاريخ الدعوة وعدد الأفراد لإنشاء رابط دعوة خاص.",
       lblName: "اسم الضيف *",
       phName: "مثال: أحمد محمد",
       lblDate: "تاريخ الدعوة *",
       lblTime: "الوقت (اختياري)",
+      lblGuests: "عدد الأفراد *",
       lblNote: "رسالة / مناسبة (اختياري)",
       phNote: "مثال: دعوة خاصة ليوم في نادي ريو",
+      guestsBadge: (n) => Number(n) === 1 ? 'فرد واحد' : (Number(n) === 2 ? 'فردان' : `${n} أفراد`),
       btnCreate: "إنشاء رابط الدعوة",
       creating: "جاري حفظ الدعوة...",
       createdReady: "✓ رابط الدعوة جاهز!",
@@ -397,11 +465,11 @@
       createdToast: "تم إنشاء الدعوة وحفظها بنجاح!",
       deletedToast: "تم حذف الدعوة.",
       countLabel: (n) => `${n} دعوة`,
-      waText: (name, date, url) => `أهلاً ${name}، يسعدنا دعوتك إلى نادي ريو بتاريخ ${date}. افتح دعوتك من هنا: ${url}`
+      waText: (name, date, guests, url) => `أهلاً ${name}، يسعدنا دعوتك إلى نادي ريو بتاريخ ${date} (عدد الأفراد: ${guests}). افتح دعوتك من هنا: ${url}`
     }
   };
 
-  let currentLang = localStorage.getItem('rio_admin_lang') || 'en';
+  let currentLang = localStorage.getItem('rio_admin_lang_v2') || 'ar';
   let invitations = [];
   let currentSha = null;
   let lastCreatedUrl = '';
@@ -463,8 +531,23 @@
     document.getElementById('inp-note').placeholder = T.phNote;
     document.getElementById('search-box').placeholder = T.phSearch;
 
-    localStorage.setItem('rio_admin_lang', lang);
+    localStorage.setItem('rio_admin_lang_v2', lang);
     renderList();
+  }
+
+  function openPicker(inputId) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    try {
+      if (typeof el.showPicker === 'function') {
+        el.showPicker();
+      } else {
+        el.focus();
+        el.click();
+      }
+    } catch (_) {
+      el.focus();
+    }
   }
 
   function inviteUrlFor(id) {
@@ -541,6 +624,7 @@
     const name = document.getElementById('inp-name').value.trim();
     const date = document.getElementById('inp-date').value;
     const time = document.getElementById('inp-time').value;
+    const guests = Math.max(1, parseInt(document.getElementById('inp-guests').value, 10) || 1);
     const note = document.getElementById('inp-note').value.trim();
     if (!name || !date) return;
 
@@ -555,6 +639,7 @@
         name,
         date,
         time,
+        guests,
         note,
         createdAt: new Date().toISOString()
       };
@@ -564,11 +649,12 @@
       lastCreatedUrl = inviteUrlFor(id);
       document.getElementById('created-url').textContent = lastCreatedUrl;
       document.getElementById('created-open').href = lastCreatedUrl;
-      const waMsg = encodeURIComponent(T.waText(name, formatDisplayDate(date, time), lastCreatedUrl));
+      const waMsg = encodeURIComponent(T.waText(name, formatDisplayDate(date, time), guests, lastCreatedUrl));
       document.getElementById('created-wa').href = `https://wa.me/?text=${waMsg}`;
       document.getElementById('created-box').classList.add('show');
 
       document.getElementById('inp-name').value = '';
+      document.getElementById('inp-guests').value = '1';
       document.getElementById('inp-note').value = '';
       renderList();
       showToast(T.createdToast);
@@ -627,7 +713,8 @@
     listEl.innerHTML = filtered.map(item => {
       const url = inviteUrlFor(item.id);
       const dateDisp = formatDisplayDate(item.date, item.time);
-      const waMsg = encodeURIComponent(T.waText(item.name, dateDisp, url));
+      const guests = item.guests || 1;
+      const waMsg = encodeURIComponent(T.waText(item.name, dateDisp, guests, url));
       const isPending = pendingDeleteId === item.id;
 
       return `
@@ -637,7 +724,7 @@
             <span class="inv-id">#${esc(item.id)}</span>
           </div>
           <div class="inv-meta">
-            📅 ${esc(dateDisp)}
+            📅 ${esc(dateDisp)} &nbsp;·&nbsp; 👥 ${esc(T.guestsBadge(guests))}
             ${item.note ? `<br>💬 ${esc(item.note)}` : ''}
           </div>
           <div class="inv-url">${esc(url)}</div>
